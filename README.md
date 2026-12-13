@@ -27,36 +27,11 @@ cd portfolio
 # Or just copy the files to your desired directory
 ```
 
-### 2. Configure GitHub Token (Optional but Recommended)
+### 2. Configure the GitHub username
 
-To increase API rate limits from 60 to 5000 requests per hour:
+The site loads public repositories without a token, using the username in the default configuration in `script.js` (`guillesrl`). Change it there if you fork the project. GitHub's unauthenticated API rate limits apply.
 
-1. Create a GitHub personal access token:
-   - Go to https://github.com/settings/tokens
-   - Click "Generate new token" → "Fine-grained tokens" or "Personal access tokens"
-   - Select scope: `public_repo` (for public repositories only)
-   - Copy the generated token
-
-2. Create your configuration file:
-
-```bash
-cp config.example.js config.js
-```
-
-3. Edit `config.js` and replace the empty token with your GitHub token:
-
-```javascript
-const GITHUB_TOKEN = 'ghp_your_token_here';
-const GITHUB_USERNAME = 'guillesrl'; // Change to your username
-```
-
-**Important**: `config.js` is already listed in `.gitignore` to prevent accidentally committing your token.
-
-### 3. Update Username
-
-If you're forking this for your own use, update `GITHUB_USERNAME` in `config.js` to your GitHub username.
-
-The default in both `config.js` and `config.example.js` is set to `'guillesrl'`.
+Do not put a GitHub token in client-side JavaScript: visitors can read it. Authenticated requests require a server-side integration that keeps the token private.
 
 ## Local Development
 
@@ -124,7 +99,7 @@ portfolio/
 
 ## How It Works
 
-1. On page load, `script.js` reads configuration from `config.js` (fallback to defaults)
+1. On page load, `script.js` uses its default configuration without requesting `config.js`
 2. Fetches public repositories from GitHub API: `GET /users/{username}/repos`
 3. For **all repositories**, fetches README content and scans root directory to extract preview images
 4. Processes and sorts repositories based on user selection
